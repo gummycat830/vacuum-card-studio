@@ -215,7 +215,7 @@ renderBrands();render();
 /* Hosted snapshot loader. Local editing remains available; published pages
    replace the seed catalog with the exported latest dataset. */
 if(location.protocol==='http:'||location.protocol==='https:'){
-  fetch('/api/catalog',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+  fetch(location.hostname.endsWith('github.io')?'latest-data.json':'/api/catalog',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
     if(!data?.products?.length)return;
     state.products=data.products;
     if(Array.isArray(data.masterFields)&&data.masterFields.length)fieldDefs.splice(0,fieldDefs.length,...data.masterFields);
@@ -267,7 +267,7 @@ renderFieldControls();render();
 if(location.protocol==='http:'||location.protocol==='https:'){
   const payload=()=>({schema:'vacuum-card-studio-cloud-v1',products:state.products,masterFields:fieldDefs,settings:{visibleFields:state.visibleFields,cardWidth:state.cardWidth,priceAlign:state.priceAlign,imageAlign:state.imageAlign,gridColumns:state.gridColumns},view:{order:state.order,visible:Object.fromEntries(state.products.map(p=>[p.id,!!p.visible])),brand:state.brand||'全部',query:$('#searchInput').value||''}});
   const localSave=save;
-  save=()=>{localSave();fetch('/api/catalog',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(payload())}).then(r=>{if(!r.ok)throw new Error('cloud save failed');$('#savedState').textContent='已同步到云端';}).catch(()=>{$('#savedState').textContent='本地已保存，云端同步失败';});};
+  save=()=>{localSave();if(location.hostname.endsWith('github.io')){$('#savedState').textContent='已保存到当前浏览器';return;}fetch('/api/catalog',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(payload())}).then(r=>{if(!r.ok)throw new Error('cloud save failed');$('#savedState').textContent='已同步到云端';}).catch(()=>{$('#savedState').textContent='本地已保存，云端同步失败';});};
   $('#savedState').textContent='公开编辑模式 · 保存后同步云端';
 }
 
