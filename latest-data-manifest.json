@@ -1,0 +1,11 @@
+{
+  "schema": "vacuum-card-catalog-manifest-v1",
+  "parts": [
+    "latest-data-01.part",
+    "latest-data-02.part",
+    "latest-data-03.part",
+    "latest-data-04.part",
+    "latest-data-05.part",
+    "latest-data-06.part"
+  ]
+}
