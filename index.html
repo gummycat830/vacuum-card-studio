@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吸尘器参数卡片台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">P2 · CREATOR TOOLKIT / PHASE 1</div>
+        <h1>吸尘器参数卡片台</h1>
+        <p>准确的产品资料、独立的参数编辑，以及可复制的可视化卡片。</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="resetBtn">恢复默认</button>
+        <button class="ghost undo-reset" id="undoResetBtn" hidden>撤销恢复默认</button>
+        <button class="ghost" id="addProductBtn">＋ 新增卡片</button>
+        <button class="ghost" id="inlineEditToggle">直接编辑：关</button>
+        <button class="ghost" id="exportDataBtn">导出最新版数据</button>
+        <button class="primary" id="copyAllBtn">复制当前卡片文本</button>
+      </div>
+    </header>
+
+    <section class="control-bar">
+      <label class="search-box"><span>⌕</span><input id="searchInput" placeholder="搜索品牌、型号、参数或价格" /></label>
+      <div class="filter-group" id="brandFilters"></div>
+      <button class="filter-toggle" id="controlBtn">全局版式 <span>⚙</span></button>
+      <button class="filter-toggle" id="manageBtn">卡片管理 <span>☷</span></button>
+    </section>
+
+    <aside class="settings-panel" id="settingsPanel" aria-hidden="true">
+      <div class="settings-head"><div><b>卡片母版设置</b><small>修改一次，所有产品卡同步</small></div><button id="closeSettings">×</button></div>
+      <div class="setting-row"><label>卡片密度</label><input id="cardWidth" type="range" min="280" max="440" step="10" value="330" /><span id="cardWidthValue">330px</span></div>
+      <div class="setting-row"><label>价格位置</label><select id="priceAlign"><option value="left">左对齐</option><option value="center" selected>居中</option><option value="right">右对齐</option></select></div>
+      <div class="setting-row"><label>图片位置</label><select id="imageAlign"><option value="left">左侧</option><option value="center" selected>居中</option><option value="right">右侧</option></select></div>
+      <div class="setting-row"><label>显示列数</label><select id="gridColumns"><option value="auto" selected>自适应</option><option value="3">3列</option><option value="4">4列</option><option value="5">5列</option></select></div>
+      <div class="fields-head"><b>参数母版维度</b><div class="field-actions"><button id="selectAllFields">全选</button><button id="selectNoFields">全不选</button></div><small>可改名称、增删维度、调整顺序；修改会统一同步到所有卡片</small></div>
+      <div id="fieldControls"></div>
+      <div class="legend"><span class="dot green"></span>优势/重点 <span class="dot red"></span>限制/风险 <span class="dot orange"></span>重点参数</div>
+    </aside>
+
+    <aside class="settings-panel manage-panel" id="managePanel" aria-hidden="true">
+      <div class="settings-head"><div><b>卡片管理</b><small>新增、隐藏、恢复和排序产品卡片</small></div><button id="closeManage">×</button></div>
+      <div id="productControls"></div>
+    </aside>
+
+    <main>
+      <div class="summary"><span id="resultCount">20</span> 个产品 · <span>点击卡片可复制或编辑</span><span class="saved-state" id="savedState">已保存到本浏览器</span></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </main>
+  </div>
+
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-card">
+        <div class="settings-head"><div><b>编辑产品卡</b><small>草稿会自动保存；发布后才加入正式卡片墙</small></div><button id="closeModal">×</button></div>
+      <div class="editor-tabs"><button class="active" data-tab="identity">产品信息</button><button data-tab="metrics">具体参数</button><button data-tab="style">单卡样式</button></div>
+      <div class="editor-pane active" data-pane="identity">
+        <label>品牌<input id="editBrand" /></label>
+        <label>型号<input id="editModel" /></label>
+        <label>价格<input id="editPrice" /></label>
+        <label>产品图<input id="editImage" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+        <div class="asset-note">当前卡片使用参考图中的产品图区域。也可以上传独立透明PNG替换。</div>
+      </div>
+      <div class="editor-pane" data-pane="metrics"><div id="metricEditor"></div></div>
+      <div class="editor-pane" data-pane="style">
+        <div class="setting-row"><label>型号字号</label><input id="editModelSize" type="range" min="16" max="34" value="22" /><span id="editModelSizeValue">22px</span></div>
+        <div class="setting-row"><label>价格字号</label><input id="editPriceSize" type="range" min="18" max="38" value="26" /><span id="editPriceSizeValue">26px</span></div>
+        <div class="setting-row"><label>图片位置</label><select id="editImageAlign"><option value="left">左侧</option><option value="center" selected>居中</option><option value="right">右侧</option></select></div>
+      </div>
+      <div class="modal-actions"><button class="danger" id="deleteCard">删除卡片</button><button class="ghost" id="saveDraftBtn">保存草稿</button><button class="ghost" id="cancelEdit">关闭</button><button class="primary" id="saveEdit">发布到卡片墙</button></div>
+    </div>
+  </div>
+  <script src="phase1-app.js?v=published-snapshot-8"></script>
+</body>
+</html>
+
