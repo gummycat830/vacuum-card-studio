@@ -215,7 +215,19 @@ renderBrands();render();
 /* Hosted snapshot loader. Local editing remains available; published pages
    replace the seed catalog with the exported latest dataset. */
 if(location.protocol==='http:'||location.protocol==='https:'){
-  fetch(location.hostname.endsWith('github.io')?'latest-data.json':'/api/catalog',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+  const loadPublishedCatalog=async()=>{
+    if(!location.hostname.endsWith('github.io')){
+      const r=await fetch('/api/catalog',{cache:'no-store'});return r.ok?r.json():null;
+    }
+    const manifestResponse=await fetch('latest-data-manifest.json',{cache:'no-store'});
+    if(manifestResponse.ok){
+      const manifest=await manifestResponse.json();
+      const parts=await Promise.all(manifest.parts.map(name=>fetch(name,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog chunk unavailable');return r.text();})));
+      return JSON.parse(parts.join(''));
+    }
+    const r=await fetch('latest-data.json',{cache:'no-store'});return r.ok?r.json():null;
+  };
+  loadPublishedCatalog().then(data=>{
     if(!data?.products?.length)return;
     state.products=data.products;
     if(Array.isArray(data.masterFields)&&data.masterFields.length)fieldDefs.splice(0,fieldDefs.length,...data.masterFields);
@@ -270,4 +282,3 @@ if(location.protocol==='http:'||location.protocol==='https:'){
   save=()=>{localSave();if(location.hostname.endsWith('github.io')){$('#savedState').textContent='已保存到当前浏览器';return;}fetch('/api/catalog',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(payload())}).then(r=>{if(!r.ok)throw new Error('cloud save failed');$('#savedState').textContent='已同步到云端';}).catch(()=>{$('#savedState').textContent='本地已保存，云端同步失败';});};
   $('#savedState').textContent='公开编辑模式 · 保存后同步云端';
 }
-
